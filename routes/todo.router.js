@@ -173,7 +173,7 @@ const PDFDocument = require('pdfkit');
 
 const authMiddleware = require("../middlewares/auth.middleware");
 const TodoModel = require("../models/todo.model");
-const redis = require("../configs/redis.config");
+// const redis = require("../configs/redis.config");
 const BlacklistTokenModel = require("../models/blacklistToken.model");
 
 // ✅ Add Todo
@@ -308,7 +308,7 @@ cron.schedule("*/10 * * * * *", async () => {
         doc.end();
 
         // ✅ Clear Redis after processing
-        await redis.del("BulkTodoUpdate");
+        //await redis.del("BulkTodoUpdate");
 
         // ✅ Send Email
         const transporter = nodemailer.createTransport({
