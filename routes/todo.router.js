@@ -183,7 +183,7 @@ TodoRouter.post("/add-todo", authMiddleware(["user", "admin"]), async (req, res)
         let todo = await TodoModel.create({ ...req.body, userId });
 
         // Clear Redis cache for this user
-        await redis.del(userId);
+        //await redis.del(userId);
 
         let populatedTodo = await TodoModel.findById(todo._id).populate("userId", "username");
         res.status(200).json({ message: "Todo added", todo: populatedTodo });
@@ -207,7 +207,7 @@ TodoRouter.get("/alltodos", authMiddleware(["user", "admin"]), async (req, res) 
         console.log("Cache miss - fetching from DB");
         const todos = await TodoModel.find({ userId }).populate("userId", "username");
 
-        await redis.set(userId, JSON.stringify(todos), "EX", 300); // 5 min
+        //await redis.set(userId, JSON.stringify(todos), "EX", 300); // 5 min
         return res.status(200).json({ message: "Todos list", todos });
     } catch (err) {
         console.error(err.message);
@@ -223,7 +223,7 @@ TodoRouter.patch("/update-todo/:id",authMiddleware(["user","admin"]),async(req,r
             return res.status(400).json({ message: "Missing todo ID" });
         }
         await TodoModel.findByIdAndUpdate(id,req.body);
-        await redis.del(userId);
+        //await redis.del(userId);
         res.status(200).json({message:"Todo updated"})
 
     }catch(err){
@@ -244,7 +244,7 @@ TodoRouter.delete("/delete-todo/:id", authMiddleware(["user", "admin"]), async (
             return res.status(404).json({ message: "Todo not found or unauthorized" });
         }
 
-        await redis.del(userId);
+        //await redis.del(userId);
         res.status(200).json({ message: "Todo deleted" });
     } catch (err) {
         console.error(err.message);
@@ -263,7 +263,7 @@ TodoRouter.post("/bulk-add-todo", authMiddleware(["user", "admin"]), async (req,
         }
 
         // Store in Redis
-        await redis.set("BulkTodoUpdate", JSON.stringify({ userId, todos }));
+        //await redis.set("BulkTodoUpdate", JSON.stringify({ userId, todos }));
 
         res.status(200).json({ message: "Task is scheduled. You will receive a report via email." });
     } catch (err) {
